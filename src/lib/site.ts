@@ -2,6 +2,10 @@
 export const siteConfig = {
   name: "Nyasha Moreblessing Samson",
   firstName: "Nyasha",
+  brandName: "NASH TECH",
+  logoMark: "/nash-tech-mark.png",
+  logoFull: "/nash-tech-logo.png",
+  backgroundImage: "/nash-tech-bg.jpg",
   role: "Cybersecurity Student @ ZCAS University & IT Intern",
   tagline:
     "23 y/o from Zimbabwe — 3rd-year Cybersecurity student at ZCAS University, interning @ Shearwater Victoria Falls (IT Dept). I build with ASP.NET, Angular, Python, JavaScript & C#.",

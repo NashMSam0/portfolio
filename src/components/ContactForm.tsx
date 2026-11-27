@@ -97,25 +97,25 @@ export default function ContactForm() {
   }
 
   const input =
-    "w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-emerald-500";
+    "w-full rounded-xl border border-brand-navy/10 bg-white px-3 py-2.5 text-sm text-brand-navy outline-none placeholder:text-brand-navy/35 focus:border-brand-blue";
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6">
-      <h3 className="font-semibold text-white">Send me a message</h3>
-      <p className="mt-1 text-xs text-zinc-500">
+    <div className="rounded-2xl border border-brand-navy/10 bg-white/80 p-6 shadow-sm shadow-brand-blue/5 backdrop-blur">
+      <h3 className="font-semibold text-brand-navy">Send me a message</h3>
+      <p className="mt-1 text-xs text-brand-navy/45">
         Delivered straight to my inbox — no account or mail app needed.
       </p>
       {status === "sent" ? (
-        <div className="mt-4 flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-300" />
+        <div className="mt-4 flex items-start gap-3 rounded-xl border border-brand-cyan/40 bg-brand-cyan/10 p-4">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-brand-blue" />
           <div>
-            <p className="text-sm font-medium text-emerald-200">Message sent ✓</p>
-            <p className="mt-0.5 text-xs text-zinc-400">
+            <p className="text-sm font-semibold text-brand-blue">Message sent ✓</p>
+            <p className="mt-0.5 text-xs text-brand-navy/55">
               Thanks for reaching out — I&apos;ll get back to you soon.
             </p>
             <button
               onClick={() => setStatus("idle")}
-              className="mt-2 text-xs text-emerald-300 underline hover:text-emerald-200"
+              className="mt-2 text-xs text-brand-blue underline hover:text-brand-purple"
             >
               Send another
             </button>
@@ -140,12 +140,12 @@ export default function ContactForm() {
             rows={4}
             className={input}
           />
-          <label className="flex items-center gap-2 text-xs text-zinc-400">
+          <label className="flex items-center gap-2 text-xs text-brand-navy/55">
             WhatsApp to
             <select
               value={target}
               onChange={(e) => setTarget(e.target.value)}
-              className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-white outline-none"
+              className="rounded-lg border border-brand-navy/10 bg-white px-2 py-1.5 text-brand-navy outline-none"
             >
               {siteConfig.phones.map((p) => (
                 <option key={p.wa} value={p.wa}>
@@ -154,9 +154,9 @@ export default function ContactForm() {
               ))}
             </select>
           </label>
-          {hint && <p className="text-xs text-amber-300">{hint}</p>}
+          {hint && <p className="text-xs text-amber-600">{hint}</p>}
           {!KEY_VALID && (
-            <p className="text-[11px] text-zinc-600">
+            <p className="text-[11px] text-brand-navy/35">
               Direct delivery isn&apos;t configured on this copy yet — Send will open your mail app instead.
             </p>
           )}
@@ -164,14 +164,14 @@ export default function ContactForm() {
             <button
               onClick={sendEmail}
               disabled={status === "sending"}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition hover:brightness-110 disabled:opacity-60"
             >
               {status === "sending" ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
               {status === "sending" ? "Sending…" : "Send"}
             </button>
             <button
               onClick={sendWhatsApp}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-200 transition hover:bg-emerald-500/20"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-brand-cyan/50 bg-brand-cyan/10 px-5 py-2.5 text-sm font-medium text-brand-blue transition hover:bg-brand-cyan/20"
             >
               <MessageCircle size={15} /> Send via WhatsApp
             </button>

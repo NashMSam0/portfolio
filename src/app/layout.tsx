@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,23 +9,27 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} — Cybersecurity & Full-Stack Portfolio`,
+  title: `${siteConfig.name} — NASH TECH | Cybersecurity & Full-Stack`,
   description: siteConfig.tagline,
   authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: `${siteConfig.name} — Cybersecurity & Full-Stack Portfolio`,
+    title: `${siteConfig.name} — NASH TECH`,
     description: siteConfig.tagline,
     url: siteConfig.url,
-    siteName: `${siteConfig.name} / portfolio`,
+    siteName: siteConfig.brandName,
     type: "website",
     images: [{ url: siteConfig.profileImage, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary",
-    title: `${siteConfig.name} — Cybersecurity & Full-Stack Portfolio`,
+    title: `${siteConfig.name} — NASH TECH`,
     description: siteConfig.tagline,
   },
   alternates: { canonical: siteConfig.url },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f9fc",
 };
 
 const personJsonLd = {
@@ -48,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-full bg-zinc-950 font-sans text-zinc-100 antialiased">
+      <body className="min-h-full bg-brand-surface font-sans text-brand-navy antialiased">
         <ProjectsProvider>
           <AdminAuthProvider>
             <Navbar />

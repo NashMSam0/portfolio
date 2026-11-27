@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, ShieldCheck } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useAdmin } from "@/lib/admin-auth";
 import { siteConfig } from "@/lib/site";
 
@@ -19,33 +19,41 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { unlocked } = useAdmin();
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/85 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-white">
-          <span className="grid size-8 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300">
-            <ShieldCheck size={18} />
-          </span>
-          <span className="text-sm sm:text-base">
-            {siteConfig.name} <span className="text-zinc-500">/ portfolio</span>
+    <header className="sticky top-0 z-50 border-b border-brand-navy/10 bg-white/80 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={siteConfig.logoMark}
+            alt={`${siteConfig.brandName} logo`}
+            className="h-10 w-10 object-contain"
+          />
+          <span className="flex flex-col leading-none">
+            <span className="text-base font-extrabold tracking-tight text-brand-navy sm:text-lg">
+              NASH <span className="text-brand-royal">TECH</span>
+            </span>
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-brand-navy/45">
+              Nyasha Samson
+            </span>
           </span>
         </Link>
-        <div className="hidden items-center gap-5 text-sm text-zinc-300 md:flex">
+        <div className="hidden items-center gap-5 text-sm text-brand-navy/70 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="transition hover:text-emerald-300">
+            <a key={l.href} href={l.href} className="transition hover:text-brand-blue">
               {l.label}
             </a>
           ))}
           {unlocked && (
             <Link
               href="/admin"
-              className="rounded-full bg-emerald-500 px-4 py-1.5 font-medium text-zinc-950 transition hover:bg-emerald-400"
+              className="rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-4 py-1.5 font-semibold text-white shadow-lg shadow-brand-blue/20 transition hover:brightness-110"
             >
               + Add project
             </Link>
           )}
         </div>
         <button
-          className="text-zinc-200 md:hidden"
+          className="text-brand-navy md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -53,13 +61,13 @@ export default function Navbar() {
         </button>
       </nav>
       {open && (
-        <div className="flex flex-col gap-1 border-t border-white/10 px-4 py-3 text-sm md:hidden">
+        <div className="flex flex-col gap-1 border-t border-brand-navy/10 bg-white/95 px-4 py-3 text-sm md:hidden">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded px-2 py-2 text-zinc-200 hover:bg-white/5"
+              className="rounded-lg px-2 py-2 text-brand-navy/75 hover:bg-brand-cyan/10 hover:text-brand-blue"
             >
               {l.label}
             </a>
@@ -68,7 +76,7 @@ export default function Navbar() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-full bg-emerald-500 px-4 py-2 text-center font-medium text-zinc-950"
+              className="mt-1 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-4 py-2 text-center font-semibold text-white"
             >
               + Add project
             </Link>

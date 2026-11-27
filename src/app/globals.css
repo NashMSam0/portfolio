@@ -1,19 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+@theme {
+  --color-brand-cyan: #01dada;
+  --color-brand-sky: #01b9db;
+  --color-brand-blue: #0077eb;
+  --color-brand-royal: #0060ff;
+  --color-brand-purple: #511ffa;
+  --color-brand-navy: #031337;
+  --color-brand-ink: #0a1b3d;
+  --color-brand-surface: #f7f9fc;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+:root {
+  --background: #f7f9fc;
+  --foreground: #031337;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--background);
+  background-image: url("/nash-tech-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--foreground);
+}
+
 ::selection {
-  background: rgba(16, 185, 129, 0.35);
+  background: rgba(1, 218, 218, 0.3);
+  color: #031337;
+}
+
+/* Thin, brand-tinted scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 119, 235, 0.45) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #01dada, #0077eb 55%, #511ffa);
+  border-radius: 9999px;
+  border: 2px solid #f7f9fc;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: top center;
+  }
 }

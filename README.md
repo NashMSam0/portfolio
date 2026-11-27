@@ -55,6 +55,19 @@ and paste it into `src/lib/seed.ts` to commit projects to git permanently.
 Save your photo as `public/profile.jpg` (JPG, upright, roughly square crops best).
 Until then the hero shows your initials — no broken-image icon.
 
+## Branding (NASH TECH)
+
+The palette comes from the logo: cyan `#01DADA`, sky `#01B9DB`, blue `#0077EB`,
+royal `#0060FF`, purple `#511FFA`, navy `#031337`. The Tailwind tokens live in
+`src/app/globals.css` under `@theme` (`--color-brand-*`) — change them there to
+recolour the whole site.
+
+Brand assets in `public/`:
+
+- `nash-tech-logo.png` — full logo lockup, shown in the hero
+- `nash-tech-mark.png` — cropped mark, used in the navbar, footer and project cards
+- `nash-tech-bg.jpg` — wave background from the WhatsApp background (compressed for web)
+
 ## Owner login (hide management from visitors)
 
 The portfolio itself is fully public — no login needed to view it. Project

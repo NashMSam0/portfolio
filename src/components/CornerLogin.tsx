@@ -33,7 +33,7 @@ export default function CornerLogin() {
         <Link
           href="/admin"
           title="Manage projects (owner)"
-          className="fixed bottom-4 right-4 z-50 grid size-10 place-items-center rounded-full border border-emerald-500/40 bg-zinc-900/90 text-emerald-300 shadow-lg backdrop-blur transition hover:bg-zinc-800"
+          className="fixed bottom-4 right-4 z-50 grid size-10 place-items-center rounded-full border border-brand-cyan/50 bg-white/90 text-brand-blue shadow-lg shadow-brand-blue/15 backdrop-blur transition hover:bg-white hover:text-brand-purple"
         >
           <SquarePen size={16} />
         </Link>
@@ -42,24 +42,24 @@ export default function CornerLogin() {
           onClick={() => setOpen(true)}
           title="Owner login"
           aria-label="Owner login"
-          className="fixed bottom-4 right-4 z-50 grid size-9 place-items-center rounded-full border border-white/10 bg-zinc-900/70 text-zinc-600 backdrop-blur transition hover:border-emerald-500/40 hover:text-emerald-300"
+          className="fixed bottom-4 right-4 z-50 grid size-9 place-items-center rounded-full border border-brand-navy/10 bg-white/80 text-brand-navy/35 shadow-sm backdrop-blur transition hover:border-brand-cyan/50 hover:text-brand-blue"
         >
           <Lock size={14} />
         </button>
       )}
 
       {open && !unlocked && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-brand-navy/40 p-4 backdrop-blur-sm" onClick={() => setOpen(false)}>
           <div
-            className="w-full max-w-xs rounded-2xl border border-white/10 bg-zinc-900 p-5"
+            className="w-full max-w-xs rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-2xl shadow-brand-navy/20"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-white">Owner login</h2>
+              <h2 className="font-semibold text-brand-navy">Owner login</h2>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="text-zinc-500 hover:text-white"
+                className="text-brand-navy/40 hover:text-brand-navy"
               >
                 <X size={16} />
               </button>
@@ -72,12 +72,12 @@ export default function CornerLogin() {
                 placeholder="Password"
                 autoFocus
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-emerald-500"
+                className="w-full rounded-xl border border-brand-navy/10 bg-brand-surface px-3 py-2.5 text-sm text-brand-navy outline-none placeholder:text-brand-navy/35 focus:border-brand-blue"
               />
-              {error && <p className="text-xs text-red-400">{error}</p>}
+              {error && <p className="text-xs text-red-500">{error}</p>}
               <button
                 type="submit"
-                className="w-full rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+                className="w-full rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition hover:brightness-110"
               >
                 Unlock
               </button>
